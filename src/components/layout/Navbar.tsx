@@ -6,6 +6,11 @@ import { navLinks } from "../../constants";
 import { logo, menu, close } from "../../assets";
 import { config } from "../../constants/config";
 
+const getLinkProps = (id: string) =>
+  id === "cv"
+    ? { href: "/CV.pdf", target: "_blank", rel: "noopener noreferrer" }
+    : { href: `#${id}` };
+
 const Navbar = () => {
   const [active, setActive] = useState<string | null>();
   const [toggle, setToggle] = useState(false);
@@ -78,7 +83,7 @@ const Navbar = () => {
                 active === nav.id ? "text-white" : "text-secondary"
               } cursor-pointer text-[18px] font-medium hover:text-white`}
             >
-              <a href={`#${nav.id}`}>{nav.title}</a>
+                  <a {...getLinkProps(nav.id)}>{nav.title}</a>
             </li>
           ))}
         </ul>
@@ -107,7 +112,7 @@ const Navbar = () => {
                     setToggle(!toggle);
                   }}
                 >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
+                  <a {...getLinkProps(nav.id)}>{nav.title}</a>
                 </li>
               ))}
             </ul>

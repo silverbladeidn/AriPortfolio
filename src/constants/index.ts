@@ -60,6 +60,10 @@ export const navLinks: TNavLink[] = [
     id: "contact",
     title: "Contact",
   },
+  {
+    id: "cv",
+    title: "CV",
+  },
 ];
 
 const services: TService[] = [
